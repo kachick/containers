@@ -117,7 +117,7 @@ jobs:
           persist-credentials: false
       - name: Build ubuntu-systemd
         id: build-systemd
-        uses: redhat-actions/buildah-build@719e3c40d8af9790c23eca13f7daa339f2867034 # v3.1.0
+        uses: redhat-actions/buildah-build@fe349219661724c38ee6c7c550cf888f5516b32e # v3.2.0
         with:
           image: ubuntu-26.04-systemd
           tags: ${{ needs.get-meta.outputs.ref_tag }}
@@ -178,7 +178,7 @@ jobs:
           } | tee --append "$GITHUB_OUTPUT"
       - name: Build ubuntu-nix-systemd
         id: build-nix-systemd
-        uses: redhat-actions/buildah-build@719e3c40d8af9790c23eca13f7daa339f2867034 # v3.1.0
+        uses: redhat-actions/buildah-build@fe349219661724c38ee6c7c550cf888f5516b32e # v3.2.0
         with:
           image: ubuntu-26.04-nix-systemd
           tags: ${{ needs.get-meta.outputs.ref_tag }}
