@@ -2,18 +2,19 @@ name: 🤖👌🤖
 
 permissions:
   contents: read # For checkout and reusable workflows
+  pull-requests: read # Required by reusable-automerge.yml plan step
+  checks: read # Required by reusable-automerge.yml plan step
+  statuses: read # Required by reusable-automerge.yml plan step
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/automerge.yml'
   schedule:
     # 8 is not strict; it comes from: `gh api repos/:owner/:repo --jq '.id % 60'`
     - cron: '8 */6 * * *'
+      timezone: 'Asia/Tokyo'
   workflow_dispatch:
 
 jobs:
